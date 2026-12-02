@@ -12,8 +12,6 @@ import mlflow.sklearn
 
 
 
-
-
 logging.basicConfig(level=logging.WARN)
 logger = logging.getLogger(__name__)
 
@@ -55,7 +53,7 @@ if __name__ == "__main__":
 
     exp = mlflow.set_experiment(experiment_name="Exeperience_1 ")
 
-    with mlflow.start_run( experiment_id=exp.experiment_id )
+    with mlflow.start_run( experiment_id=exp.experiment_id ) :
         lr = ElasticNet(alpha=alpha, l1_ratio=l1_ratio, random_state=42)
         lr.fit(train_x, train_y)
 
