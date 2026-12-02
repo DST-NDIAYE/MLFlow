@@ -51,14 +51,27 @@ if __name__ == "__main__":
     alpha = args.alpha
     l1_ratio = args.l1_ratio
 
-    lr = ElasticNet(alpha=alpha, l1_ratio=l1_ratio, random_state=42)
-    lr.fit(train_x, train_y)
 
-    predicted_qualities = lr.predict(test_x)
 
-    (rmse, mae, r2) = eval_metrics(test_y, predicted_qualities)
+    exp = mlflow.set_experiment(experiment_name="Exeperience_1 ")
 
-    print("Elasticnet model (alpha={:f}, l1_ratio={:f}):".format(alpha, l1_ratio))
-    print("  RMSE: %s" % rmse)
-    print("  MAE: %s" % mae)
-    print("  R2: %s" % r2)
+    with mlflow.start_run( experiment_id=exp.experiment_id )
+        lr = ElasticNet(alpha=alpha, l1_ratio=l1_ratio, random_state=42)
+        lr.fit(train_x, train_y)
+
+        predicted_qualities = lr.predict(test_x)
+
+        (rmse, mae, r2) = eval_metrics(test_y, predicted_qualities)
+
+        print("Elasticnet model (alpha={:f}, l1_ratio={:f}):".format(alpha, l1_ratio))
+        print("  RMSE: %s" % rmse)
+        print("  MAE: %s" % mae)
+        print("  R2: %s" % r2)
+
+
+        mlflow.log_param("alpha" , alpha)
+        mlflow.log_param("l1_ratio" , l1_ratio)
+        mlflow.log_metric("rmse" , rmse)
+        mlflow.log_metric("mae" , mae)
+        mlflow.log_metric("R2" , r2)
+        mlflow.sklearn.log_model(lr , "monModel")
